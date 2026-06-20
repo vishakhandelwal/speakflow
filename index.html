@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakFlow - Become a Better Speaker in 1 Minute</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fffef2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a6b9f;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            border: 0.5px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a6b9f;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        select {
+            padding: 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            color: #333;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #7fbfe7;
+            box-shadow: 0 0 0 3px rgba(127, 191, 231, 0.1);
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+
+        .topic-display {
+            text-align: center;
+            margin-bottom: 32px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topic-text {
+            font-size: 28px;
+            font-weight: 500;
+            color: #1a6b9f;
+            line-height: 1.4;
+        }
+
+        .timer-display {
+            text-align: center;
+            margin: 24px 0;
+            padding: 24px;
+            background: linear-gradient(135deg, #e0f2ff 0%, #fffef2 100%);
+            border-radius: 12px;
+            border: 2px solid #7fbfe7;
+        }
+
+        .timer {
+            font-size: 64px;
+            font-weight: 600;
+            color: #1a6b9f;
+            font-family: 'Monaco', 'Courier New', monospace;
+            margin-bottom: 12px;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 120px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #1a6b9f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #145280;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 107, 159, 0.2);
+        }
+
+        .btn-secondary {
+            background: #f0f9ff;
+            color: #1a6b9f;
+            border: 1.5px solid #1a6b9f;
+        }
+
+        .btn-secondary:hover {
+            background: #e0f2ff;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 12px;
+            flex: 1;
+        }
+
+        .recording-indicator {
+            display: none;
+            text-align: center;
+            padding: 16px;
+            background: #fee;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            color: #c00;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .recording-indicator.active {
+            display: block;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .recording-time {
+            font-family: 'Monaco', monospace;
+            font-size: 20px;
+            margin-top: 8px;
+        }
+
+        .playback-section {
+            display: none;
+            margin: 16px 0;
+            padding: 16px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .playback-section.active {
+            display: block;
+        }
+
+        .playback-section audio {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .achievement {
+            text-align: center;
+            margin: 20px 0;
+            padding: 16px;
+            background: linear-gradient(135deg, #fef3c7 0%, #ffeaa7 100%);
+            border-radius: 8px;
+            border: 1.5px solid #f59e0b;
+        }
+
+        .achievement-emoji {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .achievement-text {
+            font-size: 14px;
+            color: #92400e;
+            font-weight: 500;
+        }
+
+        .story-template {
+            background: #f0f9ff;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 13px;
+            color: #666;
+            border: 1px dashed #7fbfe7;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .story-template.active {
+            display: block;
+        }
+
+        .story-template strong {
+            color: #1a6b9f;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .difficulty-beginner {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .difficulty-intermediate {
+            background: #fed7aa;
+            color: #92400e;
+        }
+
+        .difficulty-advanced {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 24px;
+            }
+            
+            .topic-text {
+                font-size: 20px;
+            }
+            
+            .timer {
+                font-size: 48px;
+            }
+            
+            .main-card {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">✨ SpeakFlow</div>
+            <div class="tagline">1 minute to become a better speaker</div>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number" id="stat-speeches">0</div>
+                <div class="stat-label">Speeches</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="stat-streak">0</div>
+                <div class="stat-label">Streak 🔥</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="stat-categories">0/8</div>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="category-select">
+                <option value="">All Categories</option>
+                <option value="personal">Personal Growth</option>
+                <option value="career">Career & Leadership</option>
+                <option value="relationships">Relationships</option>
+                <option value="creativity">Creativity & Art</option>
+                <option value="philosophy">Philosophy & Values</option>
+                <option value="travel">Travel & Culture</option>
+                <option value="fun">Fun & Casual</option>
+                <option value="sfa">StoryFirst Academy</option>
+            </select>
+            <select id="difficulty-select">
+                <option value="">All Levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+        </div>
+
+        <div class="main-card">
+            <div id="difficulty-badge" class="difficulty-badge"></div>
+            
+            <div class="topic-display">
+                <div class="topic-text" id="topic-text">Click below to get your topic</div>
+            </div>
+
+            <button class="btn-primary" id="new-topic-btn" style="width: 100%; margin-bottom: 24px; font-size: 16px; padding: 16px;">
+                🎲 Get Random Topic
+            </button>
+
+            <div class="timer-display">
+                <div class="timer" id="timer">1:00</div>
+                <div class="timer-label">Time to speak</div>
+            </div>
+
+            <div class="recording-indicator" id="recording-indicator">
+                🔴 Recording...
+                <div class="recording-time" id="recording-time">0:00</div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-success btn-small" id="record-btn">🎤 Record</button>
+                <button class="btn-secondary btn-small" id="stop-btn" style="display: none;">⏹ Stop</button>
+                <button class="btn-secondary btn-small" id="reset-btn">↻ Reset</button>
+            </div>
+
+            <div class="playback-section" id="playback-section">
+                <div style="font-size: 13px; color: #666; margin-bottom: 12px; font-weight: 500;">Your recording:</div>
+                <audio id="audio-playback" controls></audio>
+                <div class="button-group">
+                    <button class="btn-secondary btn-small" id="download-btn">⬇ Download</button>
+                    <button class="btn-primary btn-small" id="share-story-btn">📱 Share Story</button>
+                </div>
+            </div>
+
+            <div id="achievement-container"></div>
+
+            <div class="story-template" id="story-template">
+                <strong>📱 Instagram Story Template:</strong><br><br>
+                "I just spoke on SpeakFlow about: '<span id="story-topic"></span>'<br><br>
+                1 minute, no prep. That's how you get better at public speaking.<br><br>
+                Try it: speakflow.app ✨"
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const topics = {
+            personal: {
+                beginner: [
+                    "What's one thing that made you smile this week?",
+                    "Describe your ideal day from start to finish",
+                    "What's a hobby you've always wanted to try?",
+                    "Tell us about someone you admire",
+                    "What's your comfort meal and why?",
+                    "Describe a place that makes you feel at peace",
+                    "What's something you're grateful for today?",
+                    "Tell us about your favorite memory"
+                ],
+                intermediate: [
+                    "What's a belief you've changed your mind about?",
+                    "Describe a time you overcame a fear",
+                    "What does authenticity mean to you?",
+                    "How has failure shaped who you are?",
+                    "What would you do if you had no fear of judgment?",
+                    "Tell us about a moment that changed your perspective",
+                    "What's something about yourself you're learning to accept?"
+                ],
+                advanced: [
+                    "If you could live 5 parallel lives, what would you be in each?",
+                    "What is the relationship between vulnerability and strength?",
+                    "How do you define freedom?",
+                    "What legacy do you want to leave?",
+                    "How do you navigate the gap between who you are and who you want to be?"
+                ]
+            },
+            career: {
+                beginner: [
+                    "What's your dream job and why?",
+                    "Describe your first job",
+                    "What skill are you learning right now?",
+                    "Who's a leader you respect and why?",
+                    "What would your ideal work week look like?"
+                ],
+                intermediate: [
+                    "Tell us about your biggest professional failure",
+                    "How do you define success in your career?",
+                    "What's one risk you took that paid off?",
+                    "How has your career path surprised you?",
+                    "What's the hardest decision you've made at work?"
+                ],
+                advanced: [
+                    "What responsibility do creators/leaders have to their audience?",
+                    "How do you navigate imposter syndrome?",
+                    "What's the difference between ambition and fulfillment?",
+                    "How do you handle criticism at work?",
+                    "What would you do in your career if you knew you couldn't fail?"
+                ]
+            },
+            relationships: {
+                beginner: [
+                    "Tell us about your best friend",
+                    "What does family mean to you?",
+                    "Describe a meaningful conversation you had",
+                    "Who's someone who believed in you?",
+                    "What's one thing you love about someone close to you?"
+                ],
+                intermediate: [
+                    "How has a friendship changed you?",
+                    "What's the hardest conversation you've had?",
+                    "How do you define love?",
+                    "Tell us about someone who saw you when you couldn't see yourself",
+                    "How do you show up for people you care about?"
+                ],
+                advanced: [
+                    "What's the difference between connection and loneliness in a crowded room?",
+                    "How do you balance authenticity with protecting your privacy in relationships?",
+                    "What have you learned about yourself through conflict?",
+                    "How do you maintain deep connections in a digital world?"
+                ]
+            },
+            creativity: {
+                beginner: [
+                    "What form of art speaks to you?",
+                    "Describe something you've created recently",
+                    "If you could master any creative skill, what would it be?",
+                    "What inspires you creatively?"
+                ],
+                intermediate: [
+                    "How does creativity help you process emotions?",
+                    "Tell us about your creative process",
+                    "What stops you from creating and how do you overcome it?",
+                    "How has your creative style evolved?"
+                ],
+                advanced: [
+                    "What's the relationship between perfectionism and creativity?",
+                    "How do you find your creative voice?",
+                    "What role does struggle play in the creative process?",
+                    "How do you create authentically in a world of trends?"
+                ]
+            },
+            philosophy: {
+                beginner: [
+                    "What does happiness mean to you?",
+                    "What's something you're grateful for today?",
+                    "How do you define success?",
+                    "What makes a good life?"
+                ],
+                intermediate: [
+                    "What's one truth you wish more people understood?",
+                    "How do you find meaning?",
+                    "What are your core values and why?",
+                    "What would you tell your younger self?"
+                ],
+                advanced: [
+                    "What's the relationship between growth and comfort?",
+                    "How do you navigate existential questions?",
+                    "What is the nature of authenticity in a world of performance?",
+                    "How do you live in alignment with your values?"
+                ]
+            },
+            travel: {
+                beginner: [
+                    "Where would you travel tomorrow if you could?",
+                    "Describe a place that surprised you",
+                    "What's your best travel memory?",
+                    "What does travel mean to you?"
+                ],
+                intermediate: [
+                    "How has travel changed your perspective?",
+                    "Tell us about a cultural difference that fascinated you",
+                    "What's the most important thing travel has taught you?",
+                    "Describe your travel style"
+                ],
+                advanced: [
+                    "How does travel challenge your assumptions about the world?",
+                    "What's the relationship between tourism and authentic experience?",
+                    "How do you travel in a way that respects local communities?"
+                ]
+            },
+            fun: {
+                beginner: [
+                    "What's your guilty pleasure TV show?",
+                    "If you could have dinner with anyone, who would it be?",
+                    "What's the worst haircut you've ever had?",
+                    "Tell us about your most embarrassing moment",
+                    "If you were a food, what would you be and why?",
+                    "What's your unpopular opinion?",
+                    "What childhood dream did you abandon?"
+                ],
+                intermediate: [
+                    "What's something people are shocked to learn about you?",
+                    "Tell us about your weirdest talent",
+                    "What would your superhero name be?",
+                    "What's the most ridiculous thing you've done?"
+                ]
+            },
+            sfa: {
+                beginner: [
+                    "Why are you interested in content creation?",
+                    "What's one story from your life you'd love to share?",
+                    "What stops you from creating?",
+                    "What does storytelling mean to you?"
+                ],
+                intermediate: [
+                    "How has storytelling changed how you see your life?",
+                    "What's your biggest fear about creating content?",
+                    "Why does authenticity matter in content creation?",
+                    "Tell us about a moment you weren't sure if you were ready"
+                ],
+                advanced: [
+                    "How is content creation a form of self-discovery?",
+                    "What responsibility do creators have to their audience?",
+                    "How do you balance relatability with boundaries?",
+                    "What would you say to someone afraid to start?"
+                ]
+            }
+        };
+
+        let currentTopic = '';
+        let currentDifficulty = '';
+        let currentCategory = '';
+        let isRecording = false;
+        let mediaRecorder;
+        let recordedChunks = [];
+        let recordingTime = 0;
+        let recordingTimer;
+        let speechCount = parseInt(localStorage.getItem('speechCount')) || 0;
+        let lastSpeechDate = localStorage.getItem('lastSpeechDate');
+        let currentStreak = parseInt(localStorage.getItem('streak')) || 0;
+
+        const recordBtn = document.getElementById('record-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const newTopicBtn = document.getElementById('new-topic-btn');
+        const topicText = document.getElementById('topic-text');
+        const recordingIndicator = document.getElementById('recording-indicator');
+        const recordingTimeDisplay = document.getElementById('recording-time');
+        const playbackSection = document.getElementById('playback-section');
+        const audioPlayback = document.getElementById('audio-playback');
+        const categorySelect = document.getElementById('category-select');
+        const difficultySelect = document.getElementById('difficulty-select');
+
+        function updateStats() {
+            document.getElementById('stat-speeches').textContent = speechCount;
+            document.getElementById('stat-streak').textContent = currentStreak;
+        }
+
+        function getTopics() {
+            let filtered = [];
+            
+            if (currentCategory && currentDifficulty) {
+                filtered = topics[currentCategory]?.[currentDifficulty] || [];
+            } else if (currentCategory) {
+                filtered = Object.values(topics[currentCategory] || {}).flat();
+            } else if (currentDifficulty) {
+                for (let cat in topics) {
+                    filtered.push(...(topics[cat][currentDifficulty] || []));
+                }
+            } else {
+                filtered = Object.values(topics).flatMap(cat => Object.values(cat).flat());
+            }
+            
+            return filtered;
+        }
+
+        function getRandomTopic() {
+            const available = getTopics();
+            if (available.length === 0) {
+                return "No topics available with those filters";
+            }
+            currentTopic = available[Math.floor(Math.random() * available.length)];
+            topicText.textContent = currentTopic;
+            playbackSection.classList.remove('active');
+            recordingIndicator.classList.remove('active');
+            recordBtn.style.display = 'block';
+            stopBtn.style.display = 'none';
+            
+            for (let cat in topics) {
+                for (let diff in topics[cat]) {
+                    if (topics[cat][diff].includes(currentTopic)) {
+                        currentDifficulty = diff;
+                        const badge = document.getElementById('difficulty-badge');
+                        badge.textContent = diff.charAt(0).toUpperCase() + diff.slice(1);
+                        badge.className = `difficulty-badge difficulty-${diff}`;
+                    }
+                }
+            }
+        }
+
+        newTopicBtn.addEventListener('click', getRandomTopic);
+
+        recordBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                recordedChunks = [];
+                
+                mediaRecorder.ondataavailable = (e) => recordedChunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+                    const url = URL.createObjectURL(blob);
+                    audioPlayback.src = url;
+                    playbackSection.classList.add('active');
+                    updateSpeechStats();
+                };
+                
+                mediaRecorder.start();
+                isRecording = true;
+                recordBtn.style.display = 'none';
+                stopBtn.style.display = 'block';
+                recordingIndicator.classList.add('active');
+                recordingTime = 0;
+                
+                recordingTimer = setInterval(() => {
+                    recordingTime++;
+                    const mins = Math.floor(recordingTime / 60);
+                    const secs = recordingTime % 60;
+                    recordingTimeDisplay.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                }, 1000);
+                
+            } catch (err) {
+                alert('Microphone access denied. Please allow microphone access to record.');
+            }
+        });
+
+        stopBtn.addEventListener('click', () => {
+            mediaRecorder.stop();
+            mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            isRecording = false;
+            recordBtn.style.display = 'block';
+            stopBtn.style.display = 'none';
+            recordingIndicator.classList.remove('active');
+            clearInterval(recordingTimer);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            getRandomTopic();
+            playbackSection.classList.remove('active');
+            recordBtn.style.display = 'block';
+            stopBtn.style.display = 'none';
+            recordingIndicator.classList.remove('active');
+        });
+
+        document.getElementById('download-btn').addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = audioPlayback.src;
+            a.download = `speech-${Date.now()}.webm`;
+            a.click();
+        });
+
+        document.getElementById('share-story-btn').addEventListener('click', () => {
+            const template = document.getElementById('story-template');
+            template.classList.add('active');
+            document.getElementById('story-topic').textContent = currentTopic;
+            
+            const achievementContainer = document.getElementById('achievement-container');
+            achievementContainer.innerHTML = `
+                <div class="achievement">
+                    <div class="achievement-emoji">🎉</div>
+                    <div class="achievement-text">Great job speaking! Copy this template and share it to your Instagram Stories.</div>
+                </div>
+            `;
+        });
+
+        categorySelect.addEventListener('change', (e) => {
+            currentCategory = e.target.value;
+            getRandomTopic();
+        });
+
+        difficultySelect.addEventListener('change', (e) => {
+            currentDifficulty = e.target.value;
+            getRandomTopic();
+        });
+
+        function updateSpeechStats() {
+            speechCount++;
+            const today = new Date().toDateString();
+            
+            if (lastSpeechDate === today) {
+                // Same day, streak continues
+            } else if (lastSpeechDate === new Date(Date.now() - 86400000).toDateString()) {
+                // Yesterday, extend streak
+                currentStreak++;
+            } else {
+                // Gap in days, reset streak
+                currentStreak = 1;
+            }
+            
+            localStorage.setItem('speechCount', speechCount);
+            localStorage.setItem('streak', currentStreak);
+            localStorage.setItem('lastSpeechDate', today);
+            
+            updateStats();
+            
+            if (currentStreak > 1) {
+                const achievementContainer = document.getElementById('achievement-container');
+                achievementContainer.innerHTML = `
+                    <div class="achievement">
+                        <div class="achievement-emoji">🔥</div>
+                        <div class="achievement-text">Amazing! You're on a ${currentStreak}-day speaking streak!</div>
+                    </div>
+                `;
+            }
+        }
+
+        updateStats();
+        getRandomTopic();
+    </script>
+</body>
+</html>
